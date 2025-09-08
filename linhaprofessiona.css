@@ -1,0 +1,421 @@
+/* ================================================ */
+/* === CSS DEDICADO - PÁGINA LINHA PROFESSIONAL === */
+/* ================================================ */
+
+/* === 1. CONFIGURAÇÕES GLOBAIS E BASE === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: #1e2a3a; background-color: #f8f9fa; line-height: 1.6; }
+.reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* === 2. COMPONENTES REUTILIZÁVEIS === */
+/* --- NAVEGAÇÃO (HEADER) --- */
+header { background-color: #005cbf; padding: 10px 40px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+header.sticky { padding: 5px 40px; }
+.navbar { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+.logo-area img { height: 67px; transition: height 0.3s ease; }
+header.sticky .logo-area img { height: 45px; }
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links a { color: #ffffff; text-decoration: none; font-weight: 600; font-size: 1rem; padding: 5px; transition: color 0.3s ease; }
+.nav-links a:hover { color: #d4eaff; }
+
+/* --- RODAPÉ (FOOTER) --- */
+footer { background-color: #005cbf; color: #ffffff; padding: 15px 40px; }
+.footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.footer-column { flex: 1; min-width: 280px; }
+.footer-contact-info p { font-size: 0.9rem; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: rgba(255,255,255,0.9); }
+.footer-contact-info a { color: #ffffff; text-decoration: none; }
+.footer-copyright { text-align: center; font-size: 0.9rem; }
+.footer-social { text-align: right; }
+.footer-social a { color: #ffffff; text-decoration: none; transition: transform 0.3s ease; }
+.footer-social svg { width: 28px; height: 28px; }
+.footer-social a:hover { transform: scale(1.1); }
+
+/* --- BOTÃO VOLTAR AO TOPO --- */
+.back-to-top-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  background-color: #f0f0f0;
+  color: #1e2a3a;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  cursor: pointer;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+.back-to-top-btn:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* NOVO: Estilo para a imagem PNG da seta */
+.back-to-top-btn img {
+    width: 16px;   /* Ajuste o tamanho da largura conforme sua imagem */
+    height: 16px;  /* Ajuste o tamanho da altura conforme sua imagem */
+    margin-left: 8px; /* Espaçamento entre o texto e a seta PNG */
+    object-fit: contain; /* Garante que a imagem se ajuste sem cortar */
+    transition: transform 0.3s ease; /* Adiciona uma animação à seta */
+}
+
+/* NOVO: Efeito ao passar o mouse para a seta PNG */
+.back-to-top-btn:hover img {
+    transform: translateY(-2px); /* A seta sobe um pouco ao passar o mouse */
+}
+/* --- TÍTULOS E BOTÕES GERAIS --- */
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-size: 2.4rem; color: #003366; font-weight: 800; }
+.btn-hero { display: inline-block; background: #0074d9; color: #ffffff; padding: 14px 28px; border-radius: 8px; font-weight: bold; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,116,217,0.3); }
+.btn-hero:hover { background: #005599; transform: translateY(-3px); }
+
+/* =================================================== */
+/* === 3. HERO COM SLIDESHOW FULL-WIDTH + TEXTO ABAIXO === */
+/* =================================================== */
+
+
+/* SEÇÃO DE TEXTO */
+.hero-professional-text-below {
+    background-color: #ffffff;
+    color: #003366;
+    padding: 50px 20px 60px 20px; /* Espaço no topo reduzido para 50px */
+    text-align: center;
+}
+.hero-content-pro-new {
+    max-width: 900px;
+    margin: 0 auto;
+}
+.hero-content-pro-new h1 {
+    font-size: 3.8rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+.hero-content-pro-new p {
+    font-size: 1.25rem;
+    margin-bottom: 35px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #495057;
+}
+
+
+/* SLIDESHOW COM BORDA ONDULADA */
+.hero-professional-full-width {
+    width: 100%;
+    height: 70vh; /* Altura grande para o slideshow */
+    position: relative;
+    margin-top: 20px;
+    /* A mágica da borda acontece no Swiper dentro dele */
+}
+
+/* Estilo do Swiper para ter a borda ondulada */
+.hero-professional-full-width .swiper {
+    width: 100%;
+    height: 100%;
+    /* A linha abaixo cria a borda ondulada */
+    clip-path: ellipse(110% 100% at 50% 0%);
+}
+
+.hero-professional-full-width .swiper-slide img {
+    display: block;
+    width: 800%;
+    height: 100%;
+    object-fit: cover;
+}
+:root {
+    --swiper-navigation-color: #ffffff;
+    --swiper-pagination-color: #ffffff;
+    --swiper-navigation-size: 35px;
+}
+.swiper-pagination-bullets {
+    bottom: 20px !important;
+}
+
+/* Ajustes de responsividade */
+@media (max-width: 768px) {
+    .hero-professional-text-below {
+        padding-top: 60px;
+    }
+    .hero-professional-full-width {
+        height: 60vh;
+    }
+    .hero-content-pro-new h1 {
+        font-size: 2.8rem;
+    }
+    .hero-content-pro-new p {
+        font-size: 1.1rem;
+    }
+}
+
+
+/* Estilo do Swiper para cobrir todo o container */
+.hero-professional-full-width .swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-professional-full-width .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Customizando as setas e bolinhas do Swiper (ESTILO SIMPLES) */
+:root {
+    --swiper-navigation-color: #ffffff;
+    --swiper-pagination-color: #ffffff;
+    --swiper-navigation-size: 35px;
+}
+.swiper-pagination-bullets {
+    bottom: 20px !important;
+}
+
+/* Ajustes de responsividade */
+@media (max-width: 768px) {
+    .hero-professional-text-below {
+        padding-top: 60px;
+    }
+    .hero-professional-full-width {
+        height: 40vh; /* Altura ainda menor em telas pequenas */
+    }
+    .hero-content-pro-new h1 {
+        font-size: 2.8rem;
+    }
+    .hero-content-pro-new p {
+        font-size: 1.1rem;
+    }
+}
+/* Ajustes de responsividade para o texto */
+@media (max-width: 768px) {
+    .hero-professional-full-width {
+        height: 50vh;
+    }
+    .hero-content-pro-new h1 {
+        font-size: 2.8rem;
+    }
+    .hero-content-pro-new p {
+        font-size: 1.1rem;
+    }
+}
+/* Customizando as setas e bolinhas do Swiper */
+:root {
+    --swiper-navigation-color: #ffffff;
+    --swiper-pagination-color: #ffffff;
+    --swiper-navigation-size: 30px;
+}
+/* Customizando as setas e bolinhas do Swiper para o fundo */
+:root {
+    --swiper-navigation-color: #ffffff;
+    --swiper-pagination-color: #ffffff;
+    --swiper-navigation-size: 30px; /* Deixa as setas um pouco menores */
+}
+
+
+/* --- DESTAQUE LEITE MOÇA --- */
+.product-feature-centered { padding: 80px 20px; }
+.feature-container-centered { max-width: 800px; margin: 0 auto; text-align: center; }
+.feature-container-centered .feature-logo { max-height: 350px; margin-bottom: 30px; }
+.feature-container-centered h2 { font-size: 2.8rem; font-weight: 800; color: #003366; margin-bottom: 20px; line-height: 1.2; }
+.feature-container-centered p { font-size: 1.2rem; color: #495057; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+/* --- CARROSSEL DE PRODUTOS LEITE MOÇA --- */
+.moca-products-carousel {
+    width: 100%;
+    height: 250px; /* Altura do carrossel de produtos */
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.moca-products-carousel .product-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+.moca-products-carousel .product-slide:hover {
+    transform: translateY(-8px); /* Efeito de "levitar" ao passar o mouse */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.moca-products-carousel .product-slide img {
+    max-width: 120px; /* Tamanho máximo da imagem do produto */
+    max-height: 150px; /* Altura máxima da imagem do produto */
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.moca-products-carousel .product-slide .product-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #003366;
+}
+
+/* Paginação específica do Carrossel Moça */
+.moca-pagination.swiper-pagination-bullets {
+    bottom: 10px !important;
+}
+.moca-pagination .swiper-pagination-bullet {
+    background: #005cbf; /* Cor da bolinha ativa */
+    opacity: 0.5;
+}
+.moca-pagination .swiper-pagination-bullet-active {
+    background: #005cbf;
+    opacity: 1;
+}
+
+/* --- GALERIA ANIMADA --- */
+/* --- GALERIA DE PRODUTOS ANIMADA --- */
+.animated-cards-section { padding: 80px 20px; }
+.wrapper { width: 100%; display: flex; align-items: center; justify-content: center; }
+.container { height: 400px; display: flex; justify-content: center; max-width: 1200px; width: 100%; gap: 20px; }
+input[type="radio"] { display: none; }
+
+.card {
+    width: 110px;
+    border-radius: 2rem;
+    background-size: cover; /* Garante que a imagem de fundo preencha o card */
+    background-position: center;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    transition: .6s cubic-bezier(.28,-0.03,0,.99);
+    box-shadow: 0px 10px 30px -5px rgba(0,0,0,0.8);
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.3); /* Sobreposição para a imagem não ficar muito clara */
+    z-index: 1;
+    transition: background 0.6s ease;
+}
+
+input:checked + .card::before {
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 50%);
+}
+
+.card .row {
+    color: white;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+.card .description {
+    width: 100%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .3s ease .2s;
+}
+
+.description h4 { font-size: 1.6rem; margin-bottom: 8px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+.description p { font-size: 1.1rem; color: #e0e0e0; text-shadow: 1px 1px 3px rgba(0,0,0,0.7); }
+
+input:checked + .card { width: 600px; }
+input:checked + .card .description { opacity: 1; transform: translateY(0); }
+
+/* Imagens de fundo para cada card (elas ficarão sempre visíveis agora) */
+#card1 { background-image: url('imagensProfessional/bolo\ de\ cenoura\ com\ pasta\ kitkat.webp'); }
+#card2 { background-image: url('imagensProfessional/WhatsApp-Image-2023-05-05-at-14.45.59-1024x768.jpeg'); }
+#card3 { background-image: url('imagensProfessional/WhatsApp-Image-2023-05-05-at-14.46.12-1024x768.jpeg'); }
+#card4 { background-image: url('imagensProfessional/WhatsApp-Image-2023-05-05-at-14.46.13-1024x768.jpeg'); }
+
+/* --- CTA FINAL --- */
+.cta-section { padding: 80px 20px; text-align: center; }
+.cta-section h2 { font-size: 2.4rem; color: #003366; margin-bottom: 20px; }
+.cta-section p { max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; }
+
+
+
+/* =============================== */
+/* === RESPONSIVIDADE            === */
+/* =============================== */
+
+@media (max-width: 1024px) {
+    .hero-professional-full-width { height: 60vh; }
+    .hero-content-pro-new h1 { font-size: 2rem; }
+    .product-slide img { max-width: 280px; }
+}
+
+@media (max-width: 768px) {
+    /* Menu Hamburger */
+    .menu-hamburger { display: block; }
+    .nav-links.mobile-menu-active { right: 0; }
+    
+    /* Seções com mais respiro */
+    .product-feature-centered, .animated-cards-section, .cta-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    /* Hero */
+    .hero-professional-full-width { height: 45vh; }
+    .hero-content-pro-new h1 { font-size: 1.6rem; }
+    .btn-hero { padding: 10px 18px; font-size: 0.9rem; }
+
+    /* Carrossel */
+    .moca-products-carousel { justify-content: flex-start; }
+    .moca-products-carousel::after { display: none; } /* Remove o efeito de fade no celular, pois não é necessário */
+    .product-slide img { max-width: 220px; }
+
+    /* Outras seções */
+    .feature-container-centered h2 { font-size: 1.8rem; }
+    .container { flex-direction: column; height: auto; }
+    .card { width: 100% !important; height: 250px; }
+}
+
+@media (max-width: 480px) {
+    /* Hero/Banner */
+    .hero-professional-full-width { height: 55vh; }
+    .hero-content-pro-new h1 { font-size: 1.6rem; }
+    .btn-hero { padding: 12px 20px; }
+
+    /* Carrossel */
+    .product-slide img { max-width: 200px; }
+
+    /* Outras seções */
+    .feature-container-centered h2 { font-size: 1.6rem; }
+    .cta-section h2 { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+  .moca-products-carousel {
+    justify-content: center;
+    padding: 5px 0;
+  }
+  .product-slide img {
+    max-width: 180px; /* ajuste para caber melhor */
+  }
+}

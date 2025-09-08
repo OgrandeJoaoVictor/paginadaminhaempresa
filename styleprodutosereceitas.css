@@ -1,0 +1,381 @@
+/* === RESET & FONT === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+  color: #1e2a3a;
+  line-height: 1.6;
+}
+
+/* === NAVEGAÇÃO MODERNIZADA (VERSÃO COMPACTA) === */
+header {
+  /* Fundo em degradê mantido */
+  background: linear-gradient(90deg, #002b50 0%, #005599 50%, #0074d9 100%);
+  padding: 8px 40px; /* Preenchimento vertical diminuído */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  /* Linha amarela removida */
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+
+.logo-area img {
+  height: 67px; /* Logo um pouco menor */
+  transition: transform 0.3s ease;
+}
+
+.logo-area img:hover {
+    transform: scale(1.05);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: #ffd700;
+  transform: translateY(-3px);
+}
+/* === SEÇÃO MARCAS COM ANIMAÇÃO === */
+.marcas-section {
+  padding: 50px 0;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.marcas-section h2 {
+  font-size: 2.2rem;
+  color: #003366;
+  margin-bottom: 40px;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.marcas-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background-color: #0074d9;
+  border-radius: 2px;
+}
+
+.marcas-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.marcas-container:hover .marcas-scroll {
+  animation-play-state: paused;
+}
+
+.marcas-scroll {
+  display: flex;
+  width: calc(200px * 20);
+  animation: scrollAnimation 40s linear infinite;
+}
+
+.marca-item {
+  flex-shrink: 0;
+  width: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.marca-item img {
+  max-width: 120px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.marca-item:hover img {
+  transform: scale(1.1);
+}
+
+@keyframes scrollAnimation {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-200px * 10));
+  }
+}
+
+/* === ESTILO DAS SEÇÕES DE CONTEÚDO === */
+.solucoes-section, .receitas-section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.receitas-section {
+  background-color: #eef5ff;
+}
+
+.solucoes-section h2, .receitas-section h2 {
+  font-size: 2.4rem;
+  color: #003366;
+  margin-bottom: 50px;
+  font-weight: 800;
+  position: relative;
+  display: inline-block;
+}
+
+.solucoes-section h2::after, .receitas-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 4px;
+  background-color: #0074d9;
+  border-radius: 2px;
+}
+
+/* === GRID E CARDS MODERNIZADOS === */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 43, 85, 0.05), 0 15px 40px rgba(0, 43, 85, 0.1);
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 6px 20px rgba(0, 43, 85, 0.08), 0 20px 50px rgba(0, 43, 85, 0.15);
+}
+
+.card-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-content h3 {
+  font-size: 1.4rem;
+  color: #003366;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  font-size: 1rem;
+  color: #495057;
+  margin-bottom: 20px;
+}
+
+/* NOVA REGRA PARA DIMINUIR A FOTO NA SEÇÃO 'SOLUÇÕES' */
+.solucoes-section .card img {
+  width: 100%;
+  height: 180px; /* Altura reduzida */
+  object-fit: cover;
+}
+
+/* VIDEO CONTAINER PARA RECEITAS */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Proporção 16:9 */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+}
+
+.produtos-utilizados {
+    margin-top: auto; /* Empurra para o final do card */
+}
+
+.produtos-utilizados h4 {
+  font-size: 1rem;
+  color: #1e2a3a;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.produtos-utilizados ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0; /* Removido margin-bottom para cards sem botão */
+}
+
+.receitas-section .produtos-utilizados ul {
+    margin-bottom: 25px; /* Mantém margin-bottom para cards com botão */
+}
+
+.produtos-utilizados li {
+  color: #495057;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.produtos-utilizados .fa-check-circle {
+  color: #28a745;
+}
+
+.btn-card {
+  background-color: #ffd700;
+  color: #1e2a3a;
+  text-decoration: none;
+  padding: 12px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-card:hover {
+  background-color: #e0a800;
+  transform: scale(1.05);
+}
+
+/* === SEÇÃO CTA === */
+.cta-section {
+  background-color: #003366;
+  color: #ffffff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cta-section h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.cta-section p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  opacity: 0.9;
+  font-size: 1.1rem;
+}
+
+.btn-cta {
+  background-color: #ffd700;
+  color: #1e2a3a;
+  text-decoration: none;
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+.btn-cta:hover {
+  background-color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #e9ecef;
+  color: #495057;
+  text-align: center;
+  padding: 20px;
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 768px) {
+  .cta-section h2 { font-size: 2rem; }
+  .marcas-section h2, .solucoes-section h2, .receitas-section h2 { font-size: 1.8rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .nav-links { justify-content: center; margin-top: 15px; }
+}
+
+/* ================================================ */
+/* === CSS DEDICADO - PÁGINA LINHA PROFESSIONAL === */
+/* ================================================ */
+
+/* --- HERO FINAL: TEXTO NA ESQUERDA E SLIDESHOW NA DIREITA --- */
+.hero-professional-final { display: flex; align-items: center; justify-content: center; gap: 60px; max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+.hero-content-final { flex: 1; max-width: 450px; }
+.hero-content-final h1 { font-size: 2.8rem; font-weight: 800; color: #003366; margin-bottom: 20px; }
+.hero-content-final p { font-size: 1.1rem; margin-bottom: 30px; line-height: 1.7; color: #495057; }
+.hero-img-final { flex: 1; max-width: 600px; }
+
+/* SWIPER COM BORDAS ARREDONDADAS */
+.hero-img-final .swiper { width: 100%; height: 400px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 43, 85, 0.15); }
+.swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:root { --swiper-navigation-color: #ffffff; --swiper-pagination-color: #ffffff; --swiper-navigation-size: 30px; }
+.swiper-button-next, .swiper-button-prev { background-color: rgba(0,0,0,0.3); border-radius: 50%; width: 40px; height: 40px; }
+
+/* --- SEÇÕES DE CONTEÚDO (LEITE MOÇA, GALERIA, ETC.) --- */
+.product-feature-centered { padding: 80px 20px; }
+.feature-container-centered { max-width: 800px; margin: 0 auto; text-align: center; }
+.feature-container-centered .feature-logo { max-height: 150px; margin-bottom: 30px; }
+.feature-container-centered h2 { font-size: 2.8rem; font-weight: 800; color: #003366; margin-bottom: 20px; }
+/* (outros estilos de seções específicas da página professional aqui) */
+
+
+/* --- RESPONSIVIDADE DA PÁGINA PROFESSIONAL --- */
+@media (max-width: 900px) {
+    .hero-professional-final { flex-direction: column; text-align: center; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+    .hero-content-final h1 { font-size: 2.2rem; }
+    .hero-img-final .swiper { height: 320px; }
+}
